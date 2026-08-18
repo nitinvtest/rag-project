@@ -57,19 +57,19 @@ def load_vectorstore():
     """Load FAISS vectorstore (cached to avoid reloading)"""
     embeddings = HuggingFaceEmbeddings(model_name="all-MiniLM-L6-v2")
     vectorstore = FAISS.load_local(
-        r"D:\rag-project\java_interview_faiss",
+        "java_interview_faiss", # Changed from D:\ path to relative path
         embeddings,
         allow_dangerous_deserialization=True
     )
     return vectorstore
 
 # Initialize LLM
-# No cache on LLM so API key always updates
-def load_llm(api_key, temp):
+def load_llm(api_key, temp, selected_model):
     if not api_key:
         return None
     os.environ["GROQ_API_KEY"] = api_key
-    return ChatGroq(model="groq/compound-mini", temperature=temp)
+    # Pass the selected_model variable instead of hardcoding
+    return ChatGroq(model=selected_model, temperature=temp)
 
 
 # Main logic
@@ -79,7 +79,8 @@ else:
     try:
         # Load resources
         vectorstore = load_vectorstore()
-        llm = load_llm(api_key, temperature)
+        llm = load_llm(api_key, temperature, model_choice) # Pass the model_choice here
+
         
         # Chat container
         st.write("---")
