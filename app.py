@@ -143,4 +143,4 @@ Question:
     
     except Exception as e:
         st.error(f"❌ Error: {str(e)}")
-        st.info("Make sure your FAISS vectorstore exists at: `D:\\rag-project\\java_interview_faiss`")
+        st.info("Make sure your FAISS vectorstore exists at: `java_interview_faiss`")
