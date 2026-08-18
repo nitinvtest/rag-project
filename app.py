@@ -35,10 +35,10 @@ with st.sidebar:
     model_choice = st.selectbox(
         "Choose Model",
         [
-            "groq/compound-mini",
-            "groq/compound",
-            "qwen/qwen3.6-27b",
-            "openai/gpt-oss-20b",
+            "llama3-8b-8192",
+            "llama3-70b-8192",
+            "mixtral-8x7b-32768",
+            "gemma-7b-it"
         ]
     )
     temperature = st.slider("Response Temperature", 0.0, 1.0, 0.1)
